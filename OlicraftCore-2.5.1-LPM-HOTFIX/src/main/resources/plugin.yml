@@ -1,0 +1,28 @@
+name: OlicraftCore
+version: 2.5.1
+main: pl.olicraft.core.OlicraftCore
+api-version: '1.21'
+author: Olicraft
+commands:
+  bal: {description: Sprawdza saldo OliCoin}
+  pay: {description: Przelewa OliCoin}
+  baltop: {description: Ranking najbogatszych}
+  top: {description: Alias rankingu OliCoin}
+  shop: {description: Sklep OliCoin}
+  ah: {description: Rynek aukcyjny graczy}
+  sethome: {description: Ustawia dom}
+  home: {description: Teleportuje do domu}
+  homes: {description: Lista domow}
+  delhome: {description: Usuwa dom}
+  tpa: {description: Wysyla prosbe o teleport}
+  tpaccept: {description: Akceptuje TPA}
+  tpdeny: {description: Odrzuca TPA}
+  tpcancel: {description: Anuluje TPA}
+  spawn: {description: Teleportuje na spawn}
+  setspawn: {description: Ustawia spawn, permission: olicraft.admin}
+  rtp: {description: Losowy teleport}
+  oc: {description: Zarzadzanie OliCoin}
+  dungeon: {description: System lochow, usage: /dungeon <coordinats|run|build|testboss>}
+  weapon: {description: Umiejętności i zarządzanie broniami żywiołów, usage: /weapon give <gracz> <inferno|tidal|windmace|terra>}
+permissions:
+  olicraft.admin: {default: op}
