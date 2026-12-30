@@ -1,0 +1,98 @@
+settings:
+  max-homes: 3
+  tpa-expiry-seconds: 60
+  tpa-cooldown-seconds: 5
+  teleport-warmup-seconds: 3
+  rtp:
+    overworld: {world: world, min-radius: 100, max-radius: 1500, attempts: 30}
+    nether: {world: world_nether, min-radius: 100, max-radius: 700, attempts: 30}
+    end: {world: world_the_end, min-radius: 100, max-radius: 1000, attempts: 30}
+economy:
+  starting-balance: 0.0
+  currency-name: OliCoin
+  currency-short: OC
+dungeons:
+  enabled: true
+  tiers: [F, E, B, A, S, S+]
+  auto-spawn:
+    enabled: true
+    world: world_nether
+    interval-minutes: 10
+    count-per-cycle: 2
+    lifetime-minutes: 60
+    border-margin: 8
+    attempts-per-portal: 100
+  bosses:
+    F: {name: "Piaskowy Strażnik", health: 30, damage: 3}
+    E: {name: "Lodowy Łowca", health: 45, damage: 4}
+    B: {name: "Jadowita Królowa", health: 60, damage: 5}
+    A: {name: "Egzekutor", health: 85, damage: 6}
+    S: {name: "Netherowy Niszczyciel", health: 110, damage: 7}
+    S+: {name: "Ravager Władca Lochu", health: 140, damage: 8}
+  structure:
+    footprint-length: 80
+    clear-height: 15
+    theme: nether-temple
+    # Fixed room layout with varied polished blackstone, basalt, gilded blackstone,
+    # amethyst, crying obsidian, copper and soul-lantern details.
+  special-weapons:
+    enabled: true
+    # S: each of the two boss chests rolls independently; max one special weapon per chest.
+    S:
+      chance-per-boss-chest: 0.01
+      max-per-chest: 1
+    # S+: one shared roll for the pair of boss chests; at most one weapon total.
+    S+:
+      chance-per-boss-room: 0.05
+      max-per-boss-room: 1
+    # Chances above are provisional defaults and can be tuned before loot integration.
+
+# OliCoin shop prices are per one item. Set buy or sell to 0 to disable that direction.
+shop:
+  items:
+    STONE: {buy: 10.0, sell: 2.0}
+    COBBLESTONE: {buy: 5.0, sell: 1.0}
+    OAK_LOG: {buy: 18.0, sell: 5.0}
+    IRON_INGOT: {buy: 120.0, sell: 45.0}
+    GOLD_INGOT: {buy: 180.0, sell: 65.0}
+    DIAMOND: {buy: 650.0, sell: 250.0}
+    EMERALD: {buy: 300.0, sell: 100.0}
+    OBSIDIAN: {buy: 90.0, sell: 25.0}
+auction:
+  duration-hours: 48
+  max-active-per-player: 5
+
+# Konfiguracja broni żywiołów. Obrażenia Fireballa podawane są w punktach HP (2 = 1 serce).
+weapons:
+  inferno:
+    charge-seconds: 5
+    fireball-damage: 12.0
+    fireball-speed: 1.8
+    fireball-cooldown-seconds: 8
+    laser-range: 12.0
+    laser-fire-seconds: 28
+    laser-cooldown-millis: 1500
+  tidal:
+    wave-cooldown-seconds: 5
+    wave-damage: 6.0
+    wave-range: 10.0
+    wave-knockback: 1.5
+    riptide-cooldown-millis: 1200
+    riptide-speed: 2.0
+
+  windmace:
+    # PPM: silny wyrzut w gore, wyraznie mocniejszy niz zwykly Wind Charge.
+    launch-cooldown-millis: 2500
+    vertical-power: 2.65
+    forward-power: 0.45
+
+  terra:
+    # LPM: Earth Trap – unieruchomienie na 5 s i 1 serce obrażeń na sekundę.
+    trap-cooldown-millis: 2000
+    trap-duration-seconds: 5
+    trap-damage-per-second: 2.0
+    # PPM: Earth Dash – szarża i dokładnie trzy kopce za graczem.
+    dash-cooldown-millis: 4000
+    dash-speed: 1.5
+    dash-lift: 0.35
+    mound-spacing: 1.7
